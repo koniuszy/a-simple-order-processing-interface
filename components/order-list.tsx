@@ -18,6 +18,10 @@ export const OrderList: FC = () => {
   return (
     <div className="bg-muted relative h-96 overflow-y-auto p-4">
       <ul className="flex flex-col gap-4">
+        {isLoading && (
+          <div className="m-auto text-sm text-muted-foreground">Loading...</div>
+        )}
+
         {data?.map((order) => {
           const product = PRODUCTS.find((p) => p.id === order.productId);
           if (!product) {
@@ -42,8 +46,6 @@ export const OrderList: FC = () => {
             </li>
           );
         })}
-
-        {isLoading && <li>Loading...</li>}
       </ul>
     </div>
   );
