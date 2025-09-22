@@ -22,6 +22,12 @@ export const OrderList: FC = () => {
           <div className="m-auto text-sm text-muted-foreground">Loading...</div>
         )}
 
+        {data?.length === 0 && (
+          <div className="m-auto text-sm text-muted-foreground">
+            No orders yet
+          </div>
+        )}
+
         {data?.map((order) => {
           const product = PRODUCTS.find((p) => p.id === order.productId);
           if (!product) {
