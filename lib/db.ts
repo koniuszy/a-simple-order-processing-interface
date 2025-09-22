@@ -46,6 +46,8 @@ export const mockedDb = {
       createdAt: new Date().toISOString(),
     };
 
+    cachedOrders.set(newId, newOrder);
+
     setTimeout(() => {
       console.log("Setting to processing", newId);
       cachedOrders.set(newId, {

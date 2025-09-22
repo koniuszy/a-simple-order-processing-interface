@@ -16,7 +16,7 @@ export const OrderList: FC = () => {
   });
 
   return (
-    <div className="bg-muted relative max-h-96 overflow-y-auto p-4">
+    <div className="bg-muted relative h-96 overflow-y-auto p-4">
       <ul className="flex flex-col gap-4">
         {data?.map((order) => {
           const product = PRODUCTS.find((p) => p.id === order.productId);
