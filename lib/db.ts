@@ -4,9 +4,9 @@ import type { Order } from "./types";
 const cachedItemIds: Record<string, Order> = {};
 
 export const mockedDb = {
-  getItems: async () =>
+  getOrders: async () =>
     Object.entries(cachedItemIds).map(([id, item]) => ({ id, ...item })),
-  addItem: async ({
+  addOrder: async ({
     customerName,
     productId,
   }: Pick<Order, "customerName" | "productId">) => {

@@ -10,5 +10,5 @@ export const handleAddOrder = async ({
   if (!customerName) throw Error("Customer name is required");
   if (!productId) throw Error("Product is required");
 
-  await mockedDb.addItem({ customerName, productId });
+  await mockedDb.addOrder({ customerName, productId });
 };
