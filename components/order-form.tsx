@@ -26,6 +26,7 @@ export const OrderForm: FC = () => {
         },
         body: JSON.stringify({ customerName, productId }),
       });
+
       ctx.client.invalidateQueries({ queryKey: ["orders"] });
     },
   });

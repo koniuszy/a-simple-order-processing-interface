@@ -1,5 +1,6 @@
 import { LRUCache } from "lru-cache";
 import { v4 as uuidv4 } from "uuid";
+import { PRODUCTS } from "./constants";
 import type { Order } from "./types";
 
 const cachedOrders = new LRUCache<string, Order>({
@@ -16,14 +17,34 @@ export const mockedDb = {
       cachedOrders.get(key),
     ]);
 
-    return Object.entries(data).map(([id, item]) => ({ id, ...item }));
+    return data
+      .flatMap(([id, item]) => {
+        if (typeof item !== "object")
+          throw Error("Item is not an object - validate");
+
+        return { id, ...item };
+      })
+      .sort((a, b) => {
+        return (
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
+      });
   },
   addOrder: async ({
     customerName,
     productId,
   }: Pick<Order, "customerName" | "productId">) => {
     const newId = uuidv4();
-    const newOrder: Order = { customerName, productId, status: "pending" };
+
+    const mockedProduct = PRODUCTS.find((p) => p.id === productId);
+    if (!mockedProduct) throw Error("Product not found");
+
+    const newOrder: Order = {
+      customerName,
+      productId,
+      status: "pending",
+      createdAt: new Date().toISOString(),
+    };
 
     setTimeout(() => {
       console.log("Setting to processing", newId);
