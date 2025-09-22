@@ -28,6 +28,7 @@ export const OrderList: FC = () => {
             {order.label} - ${order.price}
           </li>
         ))}
+
         {isLoading && <li>Loading...</li>}
       </ul>
     </div>

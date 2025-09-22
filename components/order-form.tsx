@@ -1,9 +1,9 @@
 "use client";
+import { useMutation } from "@tanstack/react-query";
 import { type FC, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { handleAddOrder } from "@/lib/actionts";
 import { PRODUCTS } from "@/lib/constants";
 import {
   Select,
@@ -14,11 +14,21 @@ import {
 } from "./ui/select";
 
 export const OrderForm: FC = () => {
-  // I could use useActionState too
   const [customerName, setCustomerName] = useState("");
   const [productId, setProductId] = useState<number | null>(null);
 
-  const [isLoading, setIsLoading] = useState(false);
+  const addOrderMutation = useMutation({
+    mutationFn: async (_, ctx) => {
+      await fetch("/api/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ customerName, productId }),
+      });
+      ctx.client.invalidateQueries({ queryKey: ["orders"] });
+    },
+  });
 
   return (
     <form
@@ -28,9 +38,7 @@ export const OrderForm: FC = () => {
         if (!productId)
           throw Error("Product is required - wrong FE validation");
 
-        setIsLoading(true);
-        await handleAddOrder({ customerName, productId });
-        setIsLoading(false);
+        addOrderMutation.mutate();
       }}
       className="p-6 md:p-8"
     >
@@ -77,11 +85,11 @@ export const OrderForm: FC = () => {
           </Select>
         </div>
         <Button
-          disabled={!customerName || !productId || isLoading}
+          disabled={!customerName || !productId || addOrderMutation.isPending}
           type="submit"
           className="w-full cursor-pointer"
         >
-          {isLoading ? "Submitting…" : "Submit Order"}
+          {addOrderMutation.isPending ? "Submitting…" : "Submit Order"}
         </Button>
       </div>
     </form>
